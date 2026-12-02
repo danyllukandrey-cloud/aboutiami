@@ -1,0 +1,190 @@
+{
+ "areas": {
+  "learning": {
+   "name": "Навчання",
+   "motive": "Цікавість",
+   "description": "Книжки та курси, які я обираю для себе.",
+   "why": "Хочу ділитися прочитаним і вчитися нового.",
+   "importance": "high"
+  },
+  "health": {
+   "name": "Здоров’я",
+   "motive": "Турбота",
+   "description": "Рух і відпочинок.",
+   "why": "Хочу мати сили на щоденні справи."
+  },
+  "home": {
+   "name": "Побут",
+   "motive": "Затишок",
+   "description": "Домашні справи й покупки.",
+   "why": "Хочу почуватися вдома зручно."
+  },
+  "people": {
+   "name": "Стосунки",
+   "motive": "Потреба",
+   "description": "Час із родиною та друзями.",
+   "why": "Хочу підтримувати близьких."
+  },
+  "work-area": {
+   "name": "Робота",
+   "motive": "Розвиток",
+   "description": "Проєкти та зустрічі.",
+   "why": "Хочу завершувати розпочаті проєкти."
+  },
+  "creativity": {
+   "name": "Творчість",
+   "motive": "Цікаво",
+   "description": "Фотографія та музика.",
+   "why": "Хочу залишати час для творчості."
+  },
+  "finance": {
+   "name": "Фінанси",
+   "motive": "Свобода",
+   "description": "Бюджет та заощадження.",
+   "why": "Хочу планувати великі покупки."
+  },
+  "travel": {
+   "name": "Подорожі",
+   "description": "Планування поїздок, пошук житла й авіаквитків.",
+   "why": "",
+   "motive": "",
+   "importance": ""
+  }
+ },
+ "lists": {
+  "reading": [
+   "Читання",
+   "learning",
+   "important"
+  ],
+  "courses": [
+   "Курси",
+   "learning"
+  ],
+  "movement": [
+   "Рух",
+   "health"
+  ],
+  "rest": [
+   "Відпочинок",
+   "health"
+  ],
+  "shopping": [
+   "Покупки",
+   "home"
+  ],
+  "home": [
+   "Дім",
+   "home"
+  ],
+  "family": [
+   "Родина",
+   "people"
+  ],
+  "friends": [
+   "Друзі",
+   "people"
+  ],
+  "languages": [
+   "Мови",
+   "learning"
+  ],
+  "practice": [
+   "Практика",
+   "learning"
+  ],
+  "projects": [
+   "Проєкти",
+   "work-area"
+  ],
+  "meetings": [
+   "Зустрічі",
+   "work-area"
+  ],
+  "photo": [
+   "Фотографія",
+   "creativity"
+  ],
+  "music": [
+   "Музика",
+   "creativity"
+  ],
+  "budget": [
+   "Бюджет",
+   "finance"
+  ],
+  "savings": [
+   "Заощадження",
+   "finance"
+  ],
+  "loose-ideas": [
+   "Ідеї на потім",
+   null
+  ],
+  "loose-weekend": [
+   "На вихідні",
+   null
+  ],
+  "loose-gifts": [
+   "Подарунки",
+   null
+  ]
+ },
+ "resources": {
+  "booking": {
+   "name": "Booking.com",
+   "url": "https://www.booking.com/index.uk.html",
+   "about": "Пошук і бронювання житла",
+   "topic": "Подорожі",
+   "area": "travel"
+  },
+  "tripmydream": {
+   "name": "tripmydream",
+   "url": "https://tripmydream.ua/",
+   "about": "Пошук авіаквитків і путівники",
+   "topic": "Подорожі",
+   "area": "travel"
+  },
+  "bloomberg": {
+   "name": "Bloomberg",
+   "url": "https://www.bloomberg.com/",
+   "about": "Ділові новини та світові ринки",
+   "topic": "Фінанси",
+   "area": "finance"
+  },
+  "tradingview": {
+   "name": "TradingView",
+   "url": "https://www.tradingview.com/",
+   "about": "Ринкові графіки та котирування",
+   "topic": "Фінанси",
+   "area": "finance"
+  },
+  "ueo": {
+   "name": "Ukraine Economic Outlook",
+   "url": "https://www.ukraine-economic-outlook.com/uk",
+   "about": "Огляди й прогнози економіки України",
+   "topic": "Фінанси",
+   "area": "finance"
+  },
+  "hugs": {
+   "name": "HUG’S",
+   "url": "https://hugs.fund/",
+   "about": "Матеріали для інвесторів",
+   "topic": "Фінанси",
+   "area": "finance"
+  },
+  "store": {
+   "name": "Каталог книгарні",
+   "about": "Моє посилання · Читання",
+   "topic": "Читання",
+   "list": "reading"
+  },
+  "guide": {
+   "name": "Добірка для читання",
+   "about": "Рекомендований ресурс · Навчання",
+   "topic": "Читання",
+   "list": "reading",
+   "kind": "recommendation"
+  }
+ }
+}

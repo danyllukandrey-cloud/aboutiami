@@ -1,0 +1,78 @@
+# Production stack on one Docker host. Public TLS is terminated by the host's
+# front proxy, which forwards iami.situacia.cfd to APP_HOST_PORT.
+# Images are built elsewhere and loaded onto the host (scripts/deploy.sh).
+name: aboutiami
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # One-off job: applies database migrations.
+  migrate:
+    image: aboutiami-tools:latest
+    environment:
+      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD}@db:5432/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    profiles: [tools]
+
+  app:
+    image: aboutiami:latest
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD}@db:5432/app
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8020}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  # Reminders, coach follow-ups and day summaries: wakes the app once a minute.
+  scheduler:
+    image: aboutiami:latest
+    restart: unless-stopped
+    environment:
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET}
+    command:
+      - sh
+      - -c
+      - 'while true; do wget -q -O /dev/null --header "x-cron-secret: $$CRON_SECRET" --post-data "" http://app:3000/api/cron/tick || true; sleep 60; done'
+    healthcheck:
+      disable: true
+    depends_on:
+      - app
+    networks: [internal]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  db-data:
+
+networks:
+  internal:
